@@ -1,0 +1,91 @@
+<div *ngIf="loading" class="text-center my-5">
+  <div class="spinner-border"></div>
+</div>
+
+<div *ngIf="!loading && portfolio">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2>Your Portfolio</h2>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card bg-light">
+        <div class="card-body text-center">
+          <h6 class="text-muted">Total Cost</h6>
+          <h4>${{ portfolio.totalCost | number:'1.2-2' }}</h4>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card bg-light">
+        <div class="card-body text-center">
+          <h6 class="text-muted">Current Value</h6>
+          <h4>${{ portfolio.currentValue | number:'1.2-2' }}</h4>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card bg-light">
+        <div class="card-body text-center">
+          <h6 class="text-muted">Total Gain/Loss</h6>
+          <h4 [class]="isPositive(portfolio.totalGainLoss) ? 'text-success' : 'text-danger'">
+            {{ portfolio.totalGainLoss | number:'1.2-2' }}
+          </h4>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card bg-light">
+        <div class="card-body text-center">
+          <h6 class="text-muted">Gain/Loss %</h6>
+          <h4 [class]="isPositive(portfolio.gainLossPercent) ? 'text-success' : 'text-danger'">
+            {{ portfolio.gainLossPercent | number:'1.2-2' }}%
+          </h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Holdings</h5>
+          <div class="table-responsive" *ngIf="portfolio.holdings.length > 0">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Quantity</th>
+                  <th>Avg Cost</th>
+                  <th>Current Price</th>
+                  <th>Market Value</th>
+                  <th>Total Cost</th>
+                  <th>Gain/Loss</th>
+                  <th>%</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let holding of portfolio.holdings" [class]="getGainClass(holding.gainLoss || 0)">
+                  <td><strong>{{ holding.symbol }}</strong></td>
+                  <td>{{ holding.quantity }}</td>
+                  <td>${{ holding.averageCost | number:'1.2-2' }}</td>
+                  <td>${{ holding.currentPrice | number:'1.2-2' }}</td>
+                  <td>${{ holding.marketValue | number:'1.2-2' }}</td>
+                  <td>${{ holding.totalCost | number:'1.2-2' }}</td>
+                  <td>{{ holding.gainLoss | number:'1.2-2' }}</td>
+                  <td>{{ holding.gainLossPercent | number:'1.2-2' }}%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div *ngIf="portfolio.holdings.length === 0" class="text-center text-muted py-4">
+            You don't have any holdings yet. Place your first order to get started!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

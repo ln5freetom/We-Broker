@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: we-broker-backend
+
+  # PostgreSQL Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/we_broker
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      pool-name: WeBrokerHikariCP
+      max-lifetime: 1800000
+      connection-timeout: 30000
+
+  # JPA/Hibernate Configuration
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # Cache configuration
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=5m
+
+# JWT Configuration
+jwt:
+  secret-key: 3cfa76ef149377158f0c0c9608b67a813cfa76ef149377158f0c0c9608b67a81
+  expiration-ms: 86400000
+
+# Alpha Vantage Configuration
+alpha-vantage:
+  api-key: demo
+  base-url: https://www.alphavantage.co
+
+# Server Configuration
+server:
+  port: 8080
+
+# SpringDoc OpenAPI
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+# Logging
+logging:
+  level:
+    com.webroker: INFO
+    org.hibernate.SQL: DEBUG

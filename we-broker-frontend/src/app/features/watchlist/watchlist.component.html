@@ -1,0 +1,47 @@
+<div class="row mb-4">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Add Stock to Watchlist</h5>
+
+        <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+
+        <div class="input-group">
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="newSymbol"
+            placeholder="Enter symbol (e.g. AAPL)"
+            (keyup.enter)="addToWatchlist()">
+          <button class="btn btn-primary" (click)="addToWatchlist()" [disabled]="adding">
+            <span *ngIf="adding" class="spinner-border spinner-border-sm me-2"></span>
+            Add
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="text-center my-5">
+  <div class="spinner-border"></div>
+</div>
+
+<div *ngIf="!loading">
+  <div class="row" *ngIf="quotes.length > 0">
+    <div class="col-md-6 col-lg-4" *ngFor="let stock of quotes">
+      <div class="position-relative">
+        <app-stock-card [stock]="stock"></app-stock-card>
+        <button
+          class="btn btn-sm btn-danger position-absolute top-0 end-0 m-2"
+          (click)="removeFromWatchlist(getItemId(stock.symbol))">
+          &times;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="(!quotes || quotes.length === 0) && !loading" class="text-center text-muted py-5">
+    Your watchlist is empty. Add some stocks to start tracking them!
+  </div>
+</div>

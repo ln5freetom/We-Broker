@@ -1,0 +1,76 @@
+<div *ngIf="loading" class="text-center my-5">
+  <div class="spinner-border"></div>
+</div>
+
+<div *ngIf="!loading">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Cash Balance</h5>
+          <h2 class="text-primary">${{ account?.cashBalance | number:'1.2-2' }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Portfolio Value</h5>
+          <h2 class="text-success">${{ portfolio?.currentValue | number:'1.2-2' }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Total Gain/Loss</h5>
+          <h2 [class]="getGainClass(portfolio?.totalGainLoss || 0)">
+            {{ portfolio?.totalGainLoss | number:'1.2-2' }}
+            ({{ portfolio?.gainLossPercent | number:'1.2-2' }}%)
+          </h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4" *ngIf="watchlistQuotes.length > 0">
+    <div class="col-12">
+      <h4>Watchlist</h4>
+    </div>
+    <div class="col-md-6 col-lg-4" *ngFor="let stock of watchlistQuotes">
+      <app-stock-card [stock]="stock"></app-stock-card>
+    </div>
+  </div>
+
+  <div class="row mt-4" *ngIf="portfolio?.holdings?.length">
+    <div class="col-12">
+      <h4>Top Holdings</h4>
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Quantity</th>
+              <th>Avg Cost</th>
+              <th>Current Price</th>
+              <th>Market Value</th>
+              <th>Gain/Loss</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let holding of portfolio?.holdings | slice:0:5">
+              <td><strong>{{ holding.symbol }}</strong></td>
+              <td>{{ holding.quantity }}</td>
+              <td>${{ holding.averageCost | number:'1.2-2' }}</td>
+              <td>${{ holding.currentPrice | number:'1.2-2' }}</td>
+              <td>${{ holding.marketValue | number:'1.2-2' }}</td>
+              <td [class]="getGainClass(holding.gainLoss || 0)">
+                {{ holding.gainLoss | number:'1.2-2' }} ({{ holding.gainLossPercent | number:'1.2-2' }}%)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

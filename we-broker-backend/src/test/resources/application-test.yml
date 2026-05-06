@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${TESTCONTAINERS_HOST}:${TESTCONTAINERS_PORT}/we_broker_test
+    username: test
+    password: test
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+alpha-vantage:
+  api-key: demo
+  base-url: https://www.alphavantage.co
+
+jwt:
+  secret-key: 3cfa76ef149377158f0c0c9608b67a813cfa76ef149377158f0c0c9608b67a81
+  expiration-ms: 86400000

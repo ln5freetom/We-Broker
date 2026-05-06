@@ -1,0 +1,42 @@
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Transaction History</h5>
+
+        <div *ngIf="loading" class="text-center py-3">
+          <div class="spinner-border"></div>
+        </div>
+
+        <div *ngIf="!loading && transactions && transactions.content.length > 0" class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Symbol</th>
+                <th>Amount</th>
+                <th>Balance After</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let transaction of transactions.content">
+                <td>{{ transaction.createdAt | date:'medium' }}</td>
+                <td><strong [class]="getTypeClass(transaction.type)">{{ transaction.type }}</strong></td>
+                <td>{{ transaction.description }}</td>
+                <td>{{ transaction.symbol || '-' }}</td>
+                <td [class]="getTypeClass(transaction.type)">${{ transaction.amount | number:'1.2-2' }}</td>
+                <td>${{ transaction.balanceAfter | number:'1.2-2' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div *ngIf="!loading && transactions && transactions.content.length === 0" class="text-center text-muted py-4">
+          No transactions found.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
